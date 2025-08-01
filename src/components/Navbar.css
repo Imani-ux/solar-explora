@@ -1,0 +1,314 @@
+/*
+ * Best CSS Ever: Enhanced Header for Solar Explora - Ultimate Outer Space Experience
+ * This section styles the main navigation header, ensuring it's
+ * visually stunning, highly responsive, and consistent with the
+ * overarching futuristic space theme, now with a stronger cosmic feel.
+ */
+
+/* IMPORTANT: @import rules must always come first! */
+/* Importing Google Fonts. Ensure these are also linked in your index.html */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;700&display=swap');
+
+
+/* Root variables for consistent theming */
+:root {
+  --color-header-background: #0d0e1a; /* Deeper, darker space void */
+  --color-nav-background: rgba(13, 14, 26, 0.98); /* Near-opaque for overlay */
+  --color-text-primary: #e0e6ff; /* Soft, luminous white for general text */
+  --color-accent-primary: #8a2be2; /* Deep violet for primary accents */
+  --color-accent-secondary: #00bcd4; /* Cyan/aqua for secondary accents and interactive elements */
+  --color-glow-primary: #9400d3; /* Dark orchid for intense primary glow */
+  --color-glow-secondary: #00ffff; /* Pure cyan for intense secondary glow */
+  --font-family-primary: 'Orbitron', sans-serif; /* Futuristic, bold font */
+  --font-family-secondary: 'Rajdhani', sans-serif; /* Slightly more readable for links */
+  --spacing-unit: 1rem;
+  --header-height: 4.8rem; /* Slightly taller for more presence */
+  --transition-speed-slow: 0.6s ease-in-out;
+  --transition-speed-normal: 0.4s ease-in-out;
+  --transition-speed-fast: 0.2s ease-out;
+}
+
+/* Keyframe Animations for dynamic effects */
+@keyframes nebulaGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes textPulseGlow {
+  0% { text-shadow: 0 0 10px var(--color-glow-primary), 0 0 20px rgba(148, 0, 211, 0.5); }
+  50% { text-shadow: 0 0 18px var(--color-glow-primary), 0 0 35px rgba(148, 0, 211, 0.8), 0 0 50px rgba(148, 0, 211, 0.3); }
+  100% { text-shadow: 0 0 10px var(--color-glow-primary), 0 0 20px rgba(148, 0, 211, 0.5); }
+}
+
+@keyframes linkActivePulse {
+  0% { box-shadow: 0 0 10px var(--color-glow-secondary), inset 0 0 5px rgba(0, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 25px var(--color-glow-secondary), inset 0 0 12px rgba(0, 255, 255, 0.5); }
+  100% { box-shadow: 0 0 10px var(--color-glow-secondary), inset 0 0 5px rgba(0, 255, 255, 0.2); }
+}
+
+header {
+  background: var(--color-header-background); /* Base background color */
+  /* Galactic backdrop effect with multiple layers and subtle noise */
+  background-image:
+    radial-gradient(circle at top left, rgba(2, 0, 36, 0.4) 0%, transparent 40%),
+    radial-gradient(circle at bottom right, rgba(9, 9, 121, 0.3) 0%, transparent 50%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noiseFilter)" opacity="0.08"/></svg>'); /* More prominent subtle static noise/stars */
+  background-size: cover, cover, auto;
+  background-blend-mode: screen; /* Blends noise subtly */
+  color: var(--color-text-primary);
+  padding: var(--spacing-unit) calc(var(--spacing-unit) * 2.5); /* Increased horizontal padding */
+  min-height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9), inset 0 -3px 15px rgba(0, 255, 255, 0.08); /* Deeper, more spread shadow + stronger bottom internal glow */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.15); /* Thicker, more visible cyan border */
+  backdrop-filter: blur(8px) brightness(75%); /* Stronger frosted glass, slightly darker */
+  -webkit-backdrop-filter: blur(8px) brightness(75%);
+  overflow: hidden; /* Important for background animations */
+}
+
+/* Background animation for a subtle nebula feel */
+header::before {
+  content: '';
+  position: absolute;
+  top: -60%; /* Cover more area for larger animation */
+  left: -60%;
+  width: 220%; /* Larger scale for animation */
+  height: 220%;
+  background: linear-gradient(45deg,
+      rgba(138, 43, 226, 0.15) 0%, /* Slightly more opaque */
+      rgba(0, 188, 212, 0.15) 25%,
+      rgba(148, 0, 211, 0.15) 50%,
+      rgba(0, 255, 255, 0.15) 75%,
+      transparent 100%);
+  background-size: 200% 200%;
+  animation: nebulaGlow 35s infinite alternate ease-in-out; /* Slower, smoother animation */
+  z-index: -1;
+  opacity: 0.4; /* More noticeable presence */
+}
+
+header h1 {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  font-size: 3em; /* Even more impactful size */
+  font-weight: 900;
+  color: var(--color-accent-primary);
+  letter-spacing: 4px; /* More spaced out text */
+  text-shadow: 0 0 15px var(--color-glow-primary); /* Initial soft primary glow */
+  background: linear-gradient(45deg, var(--color-accent-primary), var(--color-accent-secondary)); /* Gradient text effect */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all var(--transition-speed-normal); /* Slower transition */
+  animation: textPulseGlow 4.5s infinite ease-in-out; /* Slower, more majestic pulse */
+}
+
+header h1:hover {
+  text-shadow: 0 0 25px var(--color-glow-primary), 0 0 50px rgba(148, 0, 211, 0.7), 0 0 70px rgba(148, 0, 211, 0.4); /* Stronger multi-layer glow on hover */
+  transform: scale(1.04) translateY(-2px); /* More pronounced lift and scale */
+  animation: none; /* Stop continuous pulse on hover to allow hover effect to dominate */
+}
+
+/* Hamburger Menu Toggle Button */
+.menu-toggle {
+  background: none;
+  border: 3px solid rgba(0, 255, 255, 0.4); /* Thicker cyan border */
+  color: var(--color-text-primary);
+  font-size: 2.2rem; /* Larger icon */
+  cursor: pointer;
+  display: none;
+  padding: 0.7rem; /* Larger padding */
+  border-radius: 50%; /* Circular button */
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); /* More prominent subtle glow around button */
+  transition: all var(--transition-speed-normal); /* Slower transition */
+  line-height: 1;
+}
+
+.menu-toggle:hover {
+  color: var(--color-accent-secondary);
+  background-color: rgba(0, 255, 255, 0.12); /* More noticeable highlight */
+  transform: scale(1.2) rotate(10deg); /* More dynamic hover */
+  box-shadow: 0 0 30px var(--color-glow-secondary), 0 0 60px rgba(0, 255, 255, 0.4); /* Stronger, wider glow */
+}
+
+/* Navigation List (Desktop & Mobile Overlay) */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex; /* Desktop: horizontal */
+  gap: calc(var(--spacing-unit) * 2.5); /* Increased gap for more space */
+  transition: all var(--transition-speed-normal); /* Smooth transition for responsive menu */
+}
+
+/* Navigation List Items (individual links) */
+nav ul li a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-family: var(--font-family-secondary);
+  font-weight: 500;
+  font-size: 1.2em; /* Slightly larger readable size */
+  padding: 0.7rem 1.4rem; /* More padding */
+  border-radius: 12px; /* More rounded corners */
+  transition: all var(--transition-speed-fast);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  border: 2px solid transparent; /* Thicker transparent border */
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.1); /* Subtle initial text shadow */
+}
+
+/* Subtle background glow effect on hover for links */
+nav ul li a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg,
+      rgba(0, 188, 212, 0.25), /* Stronger Cyan start */
+      rgba(138, 43, 226, 0.25)); /* Stronger Violet end */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-speed-normal) ease-out; /* Slower, smoother expansion */
+  z-index: -1;
+  border-radius: 10px; /* Match link radius */
+}
+
+nav ul li a:hover::before {
+  transform: scaleX(1);
+}
+
+/* Text and transform effect on hover for links */
+nav ul li a:hover {
+  color: var(--color-glow-secondary); /* Pure cyan on hover */
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.9), 0 0 25px rgba(0, 255, 255, 0.3); /* Intense cyan text glow */
+  transform: translateY(-4px) scale(1.03); /* More pronounced lift and slight scale */
+  border-color: rgba(0, 255, 255, 0.6); /* More visible cyan border on hover */
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); /* Overall glow for the link box */
+}
+
+/* Active Link State (Integrated from your second block & enhanced) */
+nav ul li a.active {
+  font-weight: bold; /* Make active link bold */
+  color: #ffd700; /* Gold color for active link */
+  background-color: rgba(0, 255, 255, 0.15); /* Slightly more prominent background */
+  border-color: var(--color-glow-secondary);
+  text-shadow: 0 0 15px #ffd700, 0 0 25px rgba(255, 215, 0, 0.5); /* Gold glow for active text */
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.7), inset 0 0 15px rgba(0, 255, 255, 0.4); /* Stronger overall glow */
+  transform: scale(1.06); /* More pronounced for active state */
+  animation: linkActivePulse 2.5s infinite ease-in-out; /* Slower, more impactful pulsating glow for active link */
+}
+
+
+/* Responsive Adjustments for Header & Navigation */
+@media (max-width: 992px) { /* Adjusts layout for larger tablets */
+  header {
+    flex-direction: column; /* Stack logo and nav vertically */
+    align-items: flex-start; /* Align stacked items to the left */
+    padding-bottom: var(--spacing-unit); /* Add space below stacked items */
+    padding-right: var(--spacing-unit); /* Adjust padding */
+    padding-left: var(--spacing-unit);
+  }
+  header h1 {
+    margin-bottom: var(--spacing-unit); /* Space below logo */
+    font-size: 2.8em; /* Adjusted size */
+    letter-spacing: 3px;
+  }
+  nav ul {
+    flex-wrap: wrap; /* Allow navigation items to wrap to next line */
+    justify-content: center; /* Center wrapped items */
+    gap: 1.2rem; /* Adjust gap slightly */
+  }
+  nav ul li a {
+    font-size: 1.1em;
+    padding: 0.6rem 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: row; /* Back to horizontal layout */
+    justify-content: space-between; /* Space between logo and toggle */
+    align-items: center;
+    padding: var(--spacing-unit); /* Standard padding */
+    padding-bottom: var(--spacing-unit); /* Ensure padding consistency */
+  }
+  header h1 {
+    margin-bottom: 0; /* Remove bottom margin when horizontal */
+    font-size: 2.2em; /* Smaller logo */
+    letter-spacing: 2px;
+  }
+
+  /* Show Hamburger Icon */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Hide horizontal nav by default on small screens */
+  nav ul {
+    display: none;
+    flex-direction: column; /* Stack links vertically */
+    position: fixed; /* Fixed position for overlay menu */
+    top: var(--header-height); /* Position right below the header */
+    left: 0;
+    width: 100%;
+    background-color: var(--color-nav-background); /* Near-opaque background for full overlay */
+    padding: calc(var(--spacing-unit) * 2); /* More padding */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), inset 0 8px 20px rgba(0, 255, 255, 0.08); /* Deeper, more intense shadow for overlay */
+    z-index: 999; /* Below header, above content */
+    height: calc(100vh - var(--header-height)); /* Take full viewport height minus header */
+    overflow-y: auto; /* Allow scrolling if many links */
+    transform: translateX(-100%); /* Start off-screen to the left */
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncier, more dynamic transition */
+    border-top: 2px solid rgba(0, 255, 255, 0.15); /* Subtle top border for menu */
+    backdrop-filter: blur(10px) brightness(60%); /* Stronger blur for menu overlay */
+    -webkit-backdrop-filter: blur(10px) brightness(60%);
+  }
+
+  /* When the menu is active (toggled by JS) */
+  nav ul.active {
+    display: flex; /* Show the menu */
+    transform: translateX(0); /* Slide into view */
+  }
+
+  nav ul li {
+    margin: 0.9rem 0; /* More vertical margin for stacked links */
+    width: 100%; /* Full width for each list item */
+  }
+
+  nav ul li a {
+    display: block; /* Make links fill their list item width */
+    text-align: center; /* Center link text in the overlay */
+    padding: 1.2rem 1rem; /* More padding for larger touch targets */
+    font-size: 1.4em; /* Larger font size for touch targets */
+    border-radius: 15px; /* More rounded */
+    background-color: rgba(0, 0, 0, 0.15); /* Slightly darker background for menu items */
+    box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.15); /* More prominent inner shadow */
+  }
+
+  nav ul li a:hover {
+    transform: translateY(-8px) scale(1.05); /* More exaggerated hover in menu */
+  }
+}
+
+/* Further Mobile Adjustments */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.8em; /* Even smaller logo */
+  }
+  .menu-toggle {
+    font-size: 2rem; /* Slightly adjusted toggle size */
+    padding: 0.6rem;
+  }
+  nav ul li a {
+    font-size: 1.3em; /* Adjust link font size */
+    padding: 1rem 1rem;
+  }
+}

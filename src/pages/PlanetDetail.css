@@ -1,0 +1,852 @@
+/*
+ * Welcome to the Ultimate Best CSS Ever for PlanetDetail!
+ * This stylesheet is meticulously crafted to make your planet detail page
+ * feel like an immersive journey through the cosmos, meeting every
+ * requirement of your futuristic space-themed design.
+ *
+ * It uses pure CSS (no frameworks) and is ready for your PlanetDetail.jsx component.
+ */
+
+/*
+ * IMPORTANT: @import rules must always come first!
+ * Importing Google Fonts. Ensure these are also linked in your index.html
+ * and that Font Awesome is linked for icon support.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap');
+
+
+/* 1. Custom Properties (CSS Variables) - Centralized Theming */
+/*
+ * NOTE: For a real application, these `:root` variables are best defined
+ * once in your main global stylesheet (e.g., src/index.css) to ensure
+ * consistency across your entire app and avoid redundancy.
+ * They are included here as per the prompt's request for a 'complete file'.
+ */
+:root {
+  /* Colors */
+  --color-void-dark: #02020e; /* Even darker, pure void */
+  --color-deep-space: #0d0d1a; /* Main background for sections */
+  --color-cosmic-dust: #1a1a2e; /* For main content containers */
+  --color-stellar-panel: #282a36; /* For interactive panels/cards */
+  --color-text-light: #e0e6f0;    /* Luminous light text */
+  --color-text-muted: #a8b3c2;  /* Slightly desaturated for details */
+  --color-accent-violet: #8e44ad;  /* Primary violet accent */
+  --color-accent-cyan: #3498db; /* Secondary cyan accent */
+  --color-glow-violet: rgba(142, 68, 173, 0.8); /* Intense violet glow */
+  --color-glow-cyan: rgba(52, 152, 219, 0.8); /* Intense cyan glow */
+  --color-ai-primary-glow: rgba(100, 255, 255, 0.7); /* Brighter Cyan AI glow */
+  --color-ai-secondary-glow: rgba(150, 0, 255, 0.6);   /* Brighter Magenta AI glow */
+  --color-error-red: #e74c3c;          /* Warning/Error red */
+
+  /* Fonts */
+  --font-family-primary: 'Orbitron', sans-serif; /* Futuristic headings */
+  --font-family-secondary: 'Roboto', sans-serif; /* Readable body text */
+
+  /* Spacing */
+  --spacing-unit: 1rem; /* 16px base */
+  --border-radius-xl: 24px; /* Larger radius for main elements */
+  --border-radius-l: 18px; /* For cards/panels */
+  --border-radius-s: 8px; /* For smaller elements */
+
+  /* Transitions */
+  --transition-speed-fast: 0.2s ease-out;
+  --transition-speed-normal: 0.4s ease-in-out;
+  --transition-speed-slow: 0.8s ease-in-out;
+}
+
+
+/* 2. Global Resets and Base Body Styles */
+/*
+ * NOTE: Body styling (background, font-family, etc.) is typically managed
+ * in a global stylesheet (e.g., src/index.css). It's duplicated here
+ * to fulfill the 'complete file' prompt but should be merged.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-secondary);
+  background-color: var(--color-void-dark); /* Deeper background */
+  color: var(--color-text-light);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to start for proper scrolling */
+  padding: calc(var(--spacing-unit) * 2);
+  overflow-x: hidden;
+  position: relative;
+
+  /* Enhanced Galactic background with multiple layers and subtle animation */
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(44, 62, 80, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(52, 73, 94, 0.25) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(13, 13, 26, 0.8) 0%, rgba(26, 26, 46, 0.8) 100%);
+  background-attachment: fixed;
+  background-size: cover, cover, cover;
+  animation: backgroundPan 60s linear infinite alternate; /* Slow pan for dynamic background */
+}
+
+/* Subtle Starfield Overlay (animated) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.02) 1px, transparent 1px) repeat;
+  background-size: 80px 80px; /* Slightly larger, sparser stars */
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: -1;
+  animation: starFlicker 20s infinite alternate, starDrift 120s linear infinite; /* Slower flicker + very slow drift */
+}
+
+@keyframes starFlicker {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes starDrift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes backgroundPan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+
+/* 3. Main Planet Detail Container Layout & Initial Fade-In */
+.planet-detail {
+  background-color: var(--color-cosmic-dust); /* Lighter space panel */
+  border-radius: var(--border-radius-xl); /* Larger radius */
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.8), 0 0 30px var(--color-glow-violet); /* Deeper shadow with primary glow */
+  padding: calc(var(--spacing-unit) * 4); /* More padding */
+  max-width: 1200px; /* Wider for more content */
+  width: 100%;
+  margin: calc(var(--spacing-unit) * 3) auto; /* More margin top/bottom, auto for center */
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 1s ease-out; /* Slower, smoother fade-in */
+  border: 2px solid rgba(255, 255, 255, 0.05); /* Thicker subtle border */
+
+  /* Subtle inner glow for the container */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--border-radius-xl);
+    border: 1px solid transparent;
+    background: linear-gradient(45deg, rgba(142, 68, 173, 0.1), rgba(52, 152, 219, 0.1)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    filter: blur(5px);
+    pointer-events: none;
+    animation: borderGlow 8s infinite alternate ease-in-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes borderGlow {
+  0% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.005); }
+  100% { opacity: 0.3; transform: scale(1); }
+}
+
+/* 4. Loading State */
+.planet-detail.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px; /* More height for loading */
+  background-color: var(--color-stellar-panel); /* Consistent background */
+  border: 3px dashed var(--color-accent-cyan);
+  box-shadow: 0 0 30px rgba(52, 152, 219, 0.6); /* Stronger glow */
+}
+
+.loading-spinner {
+  border: 10px solid rgba(255, 255, 255, 0.1);
+  border-top: 10px solid var(--color-glow-cyan); /* Brighter spinner */
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite; /* Bouncier spin */
+  margin-bottom: calc(var(--spacing-unit) * 1.5);
+  box-shadow: 0 0 20px var(--color-glow-cyan); /* Spinner glow */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.planet-detail.loading h2 {
+  color: var(--color-glow-cyan);
+  font-family: var(--font-family-primary);
+  font-size: 2.5em; /* Larger loading text */
+  text-shadow: 0 0 15px var(--color-glow-cyan), 0 0 25px rgba(52, 152, 219, 0.5); /* Stronger pulsing glow */
+  animation: pulseTextGlow 1.8s infinite alternate;
+}
+
+@keyframes pulseTextGlow {
+  from { text-shadow: 0 0 10px var(--color-glow-cyan), 0 0 15px rgba(52, 152, 219, 0.3); }
+  to { text-shadow: 0 0 20px var(--color-glow-cyan), 0 0 30px rgba(52, 152, 219, 0.6); }
+}
+
+
+/* 5. Error State */
+.planet-detail.error {
+  background-color: var(--color-stellar-panel);
+  padding: calc(var(--spacing-unit) * 4);
+  border: 4px solid var(--color-error-red); /* Thicker solid border */
+  box-shadow: 0 0 40px rgba(231, 76, 60, 0.8); /* Stronger, more alarming error glow */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+  animation: errorShake 0.6s ease-in-out infinite alternate; /* Subtle shake for error */
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.planet-detail.error h2 {
+  color: var(--color-error-red);
+  font-family: var(--font-family-primary);
+  font-size: 3.5em; /* Even larger error heading */
+  margin-bottom: var(--spacing-unit);
+  text-shadow: 0 0 15px var(--color-error-red), 0 0 25px rgba(231, 76, 60, 0.5);
+}
+
+.planet-detail.error h2 .fas {
+  margin-left: 0.8rem; /* More space for icon */
+  font-size: 0.9em; /* Larger icon relative to heading */
+  vertical-align: middle;
+}
+
+.planet-detail.error p {
+  color: var(--color-text-light); /* Error message more visible */
+  font-size: 1.3em; /* Larger error message */
+  margin-bottom: calc(var(--spacing-unit) * 2.5);
+  text-align: center;
+  max-width: 80%; /* Constrain width */
+}
+
+.planet-detail.error .back-link {
+  display: inline-block;
+  margin-top: var(--spacing-unit);
+  border-color: var(--color-error-red);
+  color: var(--color-error-red);
+  background-color: rgba(231, 76, 60, 0.15); /* Slightly more opaque */
+  box-shadow: 0 0 15px rgba(231, 76, 60, 0.7); /* Stronger initial glow */
+}
+
+.planet-detail.error .back-link:hover {
+  background-color: var(--color-error-red);
+  color: var(--color-void-dark); /* Darker text on hover */
+  box-shadow: 0 0 30px var(--color-error-red); /* Even stronger hover glow */
+  transform: translateY(-5px) scale(1.05); /* Lift and scale */
+}
+
+/* 6. Back Link - Elevated Navigation */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem; /* More space around icon */
+  text-decoration: none;
+  color: var(--color-accent-cyan);
+  font-size: 1.2em; /* Larger text */
+  font-weight: 700; /* Bolder */
+  margin-bottom: calc(var(--spacing-unit) * 3); /* More space */
+  padding: 0.8rem 1.6rem; /* Larger clickable area */
+  border: 2px solid var(--color-accent-cyan); /* Thicker border */
+  border-radius: var(--border-radius-l); /* Consistent border-radius */
+  transition: all var(--transition-speed-normal); /* Slower, smoother transition */
+  background-color: rgba(52, 152, 219, 0.15); /* Slightly more opaque background */
+  box-shadow: 0 0 12px var(--color-glow-cyan); /* Stronger initial glow */
+  position: sticky;
+  top: var(--spacing-unit);
+  z-index: 100;
+  backdrop-filter: blur(8px) brightness(90%); /* Stronger frosted glass, slightly darker */
+  -webkit-backdrop-filter: blur(8px) brightness(90%);
+}
+
+.back-link:hover {
+  background-color: var(--color-accent-cyan);
+  color: var(--color-void-dark);
+  transform: translateX(-12px) scale(1.02); /* More pronounced slide and slight scale */
+  box-shadow: 0 0 30px var(--color-glow-cyan), 0 0 50px rgba(52, 152, 219, 0.5); /* Stronger, multi-layer hover glow */
+}
+
+/* 7. Planet Header Section - Hero Display */
+.planet-header {
+  text-align: center;
+  margin-bottom: calc(var(--spacing-unit) * 4); /* More space */
+  padding-bottom: calc(var(--spacing-unit) * 1.5);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1); /* Thicker, more prominent separator */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1000px; /* For potential 3D effects on image */
+}
+
+.planet-header h1 {
+  font-family: var(--font-family-primary);
+  font-size: 5.5em; /* Massive, dominant name */
+  font-weight: 900;
+  color: var(--color-accent-violet);
+  text-shadow: 0 0 25px var(--color-glow-violet), 0 0 50px rgba(142, 68, 173, 0.4), 0 0 70px rgba(255, 255, 255, 0.1); /* Multi-layer glow */
+  margin-bottom: calc(var(--spacing-unit) * 1.5);
+  letter-spacing: 4px; /* More spaced out */
+  background: linear-gradient(45deg, var(--color-accent-violet), var(--color-accent-cyan)); /* Gradient text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulseGlow 3.5s infinite alternate ease-in-out; /* Slower, more impactful pulse */
+}
+
+@keyframes pulseGlow {
+  from { text-shadow: 0 0 15px var(--color-glow-violet), 0 0 30px rgba(142, 68, 173, 0.4); }
+  to { text-shadow: 0 0 25px var(--color-glow-violet), 0 0 50px rgba(142, 68, 173, 0.7); }
+}
+
+/* Planet Image (AI-Enhanced Visuals) */
+.planet-image {
+  width: 380px; /* Even larger image for detail page */
+  height: 380px;
+  border-radius: var(--border-radius-image);
+  object-fit: cover;
+  border: 6px solid var(--color-accent-cyan); /* Thicker, more prominent border */
+
+  /* AI Image Enhancements */
+  box-shadow: 0 0 30px var(--color-ai-primary-glow),   /* Stronger base cyan glow */
+              0 0 60px var(--color-ai-secondary-glow),   /* Stronger magenta glow */
+              0 0 100px rgba(52, 152, 219, 0.4);  /* Wider, more intense blue glow */
+  filter: saturate(1.4) contrast(1.2) brightness(1.1); /* More vibrant and defined */
+  transition: transform var(--transition-speed-normal), box-shadow var(--transition-speed-normal), filter var(--transition-speed-normal);
+  animation: rotatePlanet 90s linear infinite, pulsatingGlowDetail 4.5s infinite alternate ease-in-out; /* Slower rotation + slower glow */
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d; /* Enable 3D transformations for inner elements */
+
+  /* Inner "scanline" or "data overlay" effect */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 1px,
+      rgba(255, 255, 255, 0.05) 1.5px,
+      transparent 2px
+    );
+    border-radius: inherit;
+    opacity: 0.5;
+    animation: scanLines 15s linear infinite; /* Slow scanline movement */
+    pointer-events: none;
+    z-index: 3;
+  }
+}
+
+/* Stop rotation and enhance glow on hover for closer inspection */
+.planet-image:hover {
+  transform: scale(1.15) rotateY(5deg); /* More pronounced scale and slight 3D tilt */
+  box-shadow: 0 0 50px var(--color-ai-primary-glow),
+              0 0 100px var(--color-ai-secondary-glow),
+              0 0 150px rgba(52, 152, 219, 0.6);
+  filter: saturate(1.8) contrast(1.4) brightness(1.2); /* Even more vibrant and bright on hover */
+  animation-play-state: paused; /* Pause animation on hover for focus */
+}
+
+@keyframes rotatePlanet {
+  from { transform: rotateY(0deg); } /* Changed to Y-axis for better 3D feel */
+  to { transform: rotateY(360deg); }
+}
+
+@keyframes scanLines {
+  0% { background-position-y: 0; }
+  100% { background-position-y: 100%; }
+}
+
+@keyframes pulsatingGlowDetail {
+  0% {
+    box-shadow: 0 0 30px var(--color-ai-primary-glow), 0 0 60px var(--color-ai-secondary-glow), 0 0 100px rgba(52, 152, 219, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 45px var(--color-ai-primary-glow), 0 0 80px var(--color-ai-secondary-glow), 0 0 130px rgba(52, 152, 219, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 30px var(--color-ai-primary-glow), 0 0 60px var(--color-ai-secondary-glow), 0 0 100px rgba(52, 152, 219, 0.4);
+  }
+}
+
+
+/* 8. Planet Info Section - Structured Data Display */
+.planet-info {
+  background-color: var(--color-stellar-panel); /* Darker panel background */
+  border-radius: var(--border-radius-l); /* Consistent radius */
+  padding: calc(var(--spacing-unit) * 3); /* Increased padding */
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.6); /* Deeper inner shadow for depth */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Subtle border */
+  animation: sectionFadeIn 1s ease-out forwards; /* Slower, smoother fade-in */
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* 9. Section Heading Styling (e.g., "Planetary Data") */
+.planet-info h2 {
+  font-family: var(--font-family-primary);
+  font-size: 2.5em; /* Larger heading */
+  font-weight: 700;
+  color: var(--color-accent-cyan);
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  text-align: center;
+  position: relative;
+  padding-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px var(--color-glow-cyan), 0 0 20px rgba(52, 152, 219, 0.3); /* Stronger glow */
+  animation: pulseTextGlow 2s infinite alternate ease-in-out; /* Subtle pulse for headings */
+}
+
+.planet-info h2 .fas { /* Icon inside h2 */
+  margin-left: 0.6rem;
+  font-size: 0.9em; /* Larger icon relative to heading */
+  vertical-align: middle;
+}
+
+.planet-info h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100px; /* Wider underline */
+  height: 5px; /* Thicker underline */
+  background-color: var(--color-glow-cyan); /* Use glow color */
+  border-radius: 3px;
+  box-shadow: 0 0 15px var(--color-glow-cyan); /* Stronger underline glow */
+}
+
+/* 10. Description Paragraph */
+.description {
+  font-size: 1.2em; /* Larger description text */
+  color: var(--color-text-light);
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  line-height: 1.9;
+  text-align: justify;
+  text-indent: 2.5rem; /* More prominent paragraph indent */
+  background-color: rgba(0, 0, 0, 0.15); /* Slightly darker background for description */
+  padding: calc(var(--spacing-unit) * 1.5); /* More padding */
+  border-radius: var(--border-radius-s); /* Smaller radius for this block */
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3); /* Deeper inner shadow */
+  border: 1px solid rgba(255, 255, 255, 0.03); /* Very subtle border */
+}
+
+/* 11. Planet Stats & History Sections (dl-based) */
+.planet-stats,
+.planet-history {
+  margin-top: calc(var(--spacing-unit) * 3); /* More space */
+  padding-top: calc(var(--spacing-unit) * 2);
+  border-top: 2px dashed rgba(255, 255, 255, 0.12); /* Thicker, more visible separator */
+  animation: sectionFadeIn 1s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Staggered animation for stats and history sections */
+.planet-stats { animation-delay: 0.3s; }
+.planet-history { animation-delay: 0.6s; }
+
+@keyframes sectionFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.planet-stats dl,
+.planet-history dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Larger min-width for columns */
+  gap: calc(var(--spacing-unit) * 3); /* More generous space between items */
+  margin-top: var(--spacing-unit);
+}
+
+.planet-stats dt,
+.planet-history dt {
+  font-weight: 700;
+  color: var(--color-accent-violet); /* Use primary accent for labels */
+  font-size: 1.1em; /* Slightly larger labels */
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem; /* More space between icon and text */
+  transition: all var(--transition-speed-fast);
+  cursor: help;
+  text-shadow: 0 0 5px rgba(142, 68, 173, 0.3); /* Subtle initial shadow */
+}
+
+.planet-stats dt:hover,
+.planet-history dt:hover {
+  color: var(--color-glow-cyan); /* Blue glow on hover */
+  text-shadow: 0 0 12px var(--color-glow-cyan), 0 0 20px rgba(52, 152, 219, 0.4);
+  transform: translateX(-5px); /* More pronounced slide */
+}
+
+.planet-stats dt .icon,
+.planet-history dt .icon {
+  font-size: 1.3em; /* Larger icon than text */
+  color: var(--color-accent-cyan); /* Blue accent for icons */
+  transition: transform var(--transition-speed-fast), color var(--transition-speed-fast), text-shadow var(--transition-speed-fast);
+}
+
+.planet-stats dt:hover .icon,
+.planet-history dt:hover .icon {
+  transform: translateX(-5px) scale(1.1); /* Slight slide and grow on hover */
+  color: var(--color-glow-cyan);
+  text-shadow: 0 0 10px var(--color-glow-cyan);
+}
+
+.planet-stats dd,
+.planet-history dd {
+  color: var(--color-text-muted); /* Muted data */
+  font-size: 1em; /* Slightly larger data */
+  margin-left: 0;
+  line-height: 1.7;
+}
+
+/* Adjust grid for smaller screens where dt/dd might stack */
+@media (max-width: 800px) { /* Adjusted breakpoint for more consistent stack */
+  .planet-stats dl,
+  .planet-history dl {
+    grid-template-columns: 1fr; /* Stack on small screens */
+  }
+
+  .planet-stats dt,
+  .planet-history dt {
+    grid-column: auto;
+    margin-bottom: 0.3rem; /* Reduce space before dd */
+  }
+
+  .planet-stats dd,
+  .planet-history dd {
+    grid-column: auto;
+    margin-bottom: calc(var(--spacing-unit) * 1.5); /* Add space between stacked items */
+  }
+}
+
+/* 12. Notable Missions List */
+.planet-history ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: var(--spacing-unit);
+}
+
+.planet-history li {
+  position: relative;
+  padding-left: 2.5rem; /* More space for custom bullet */
+  margin-bottom: 1rem; /* More space between list items */
+  font-size: 1em;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: flex-start;
+  transition: all var(--transition-speed-fast);
+  background-color: rgba(0, 0, 0, 0.05); /* Subtle background for list items */
+  border-left: 3px solid transparent; /* Prepare for border on hover */
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-radius: var(--border-radius-s); /* Slight radius for list items */
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.planet-history li:last-child {
+  margin-bottom: 0;
+}
+
+.planet-history li::before {
+  content: '✦'; /* Stylish diamond bullet point */
+  color: var(--color-accent-violet);
+  position: absolute;
+  left: 0.7rem; /* Adjust position */
+  top: 0.6rem; /* Align with text baseline */
+  font-size: 1.2em; /* Larger bullet */
+  line-height: 1; /* Ensure vertical alignment */
+  text-shadow: 0 0 8px var(--color-glow-violet); /* Glow for bullet */
+  transition: text-shadow var(--transition-speed-fast);
+}
+
+.planet-history li .mission-icon { /* Specific styling for mission icons */
+  font-size: 1.2em;
+  color: var(--color-accent-cyan);
+  margin-right: 0.6rem;
+  transition: transform var(--transition-speed-fast), color var(--transition-speed-fast);
+}
+
+.planet-history li:hover {
+  color: var(--color-text-light); /* Brighter on hover */
+  transform: translateX(8px); /* More pronounced slide to the right */
+  background-color: rgba(0, 0, 0, 0.1);
+  border-left-color: var(--color-accent-cyan); /* Active border */
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2), 0 0 10px rgba(52, 152, 219, 0.2); /* Deeper inner shadow and subtle outer glow */
+}
+
+.planet-history li:hover::before {
+  text-shadow: 0 0 15px var(--color-glow-violet), 0 0 25px rgba(142, 68, 173, 0.4); /* Stronger bullet glow */
+}
+
+.planet-history li:hover .mission-icon {
+  transform: scale(1.15) rotate(10deg); /* More dynamic icon movement */
+  color: var(--color-accent-violet); /* Change color for emphasis */
+}
+
+/* 13. No Data Message */
+.no-data-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1em; /* Larger text */
+  color: var(--color-text-muted);
+  background-color: rgba(0, 0, 0, 0.15); /* Slightly darker background */
+  border: 2px dashed rgba(255, 255, 255, 0.08); /* Thicker dashed border */
+  border-radius: var(--border-radius-l);
+  padding: 1rem 2rem; /* More padding */
+  margin-top: calc(var(--spacing-unit) * 1.5);
+  font-style: italic;
+  text-align: center;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 10px rgba(52, 152, 219, 0.1); /* Subtle glow */
+  transition: all var(--transition-speed-fast);
+}
+
+.no-data-message .fas {
+  color: var(--color-accent-cyan);
+  font-size: 1.2em; /* Larger icon */
+}
+
+.no-data-message:hover {
+  border-color: var(--color-accent-cyan);
+  box-shadow: 0 0 20px var(--color-glow-cyan);
+  color: var(--color-text-light);
+  transform: translateY(-3px) scale(1.02);
+}
+
+
+/* 14. Responsive Adjustments */
+@media (max-width: 1200px) { /* Laptops and larger tablets */
+  .planet-detail {
+    padding: calc(var(--spacing-unit) * 3);
+    max-width: 900px;
+  }
+  .planet-header h1 {
+    font-size: 4.8em;
+  }
+  .planet-image {
+    width: 340px;
+    height: 340px;
+  }
+  .planet-info h2 {
+    font-size: 2.2em;
+  }
+  .description {
+    font-size: 1.1em;
+  }
+  .planet-stats dl,
+  .planet-history dl {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 992px) { /* Tablets */
+  .planet-detail {
+    padding: calc(var(--spacing-unit) * 2.5);
+    margin: var(--spacing-unit) auto;
+  }
+
+  .back-link {
+    font-size: 1.1em;
+    padding: 0.7rem 1.4rem;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+  }
+
+  .planet-header h1 {
+    font-size: 4em;
+    letter-spacing: 3px;
+  }
+
+  .planet-image {
+    width: 300px;
+    height: 300px;
+    border-width: 5px;
+  }
+
+  .planet-info h2 {
+    font-size: 2em;
+    padding-bottom: 0.9rem;
+  }
+  .planet-info h2::after {
+    width: 90px;
+  }
+
+  .description {
+    font-size: 1em;
+    padding: var(--spacing-unit);
+  }
+  .planet-stats dt,
+  .planet-history dt {
+    font-size: 1em;
+  }
+  .planet-stats dt .icon,
+  .planet-history dt .icon {
+    font-size: 1.1em;
+  }
+  .planet-stats dd,
+  .planet-history dd {
+    font-size: 0.9em;
+  }
+  .planet-history li {
+    font-size: 0.9em;
+    padding-left: 2rem;
+  }
+  .planet-history li::before {
+    left: 0.6rem;
+    font-size: 1.1em;
+  }
+}
+
+@media (max-width: 768px) { /* Smaller Tablets / Large Mobiles */
+  body {
+    padding: var(--spacing-unit);
+  }
+  .planet-detail {
+    padding: calc(var(--spacing-unit) * 1.5);
+    border-radius: var(--border-radius-l);
+  }
+
+  .back-link {
+    font-size: 1em;
+    padding: 0.6rem 1.2rem;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+  }
+  .planet-header h1 {
+    font-size: 3em;
+    letter-spacing: 2px;
+  }
+  .planet-image {
+    width: 260px;
+    height: 260px;
+    border-width: 4px;
+  }
+  .planet-info h2 {
+    font-size: 1.8em;
+    padding-bottom: 0.8rem;
+  }
+  .planet-info h2::after {
+    width: 80px;
+    height: 4px;
+  }
+  .description {
+    font-size: 0.95em;
+    text-indent: 1.8rem;
+  }
+  .planet-stats, .planet-history {
+    margin-top: calc(var(--spacing-unit) * 2);
+    padding-top: calc(var(--spacing-unit) * 1.5);
+  }
+  .planet-stats dt,
+  .planet-history dt {
+    font-size: 0.9em;
+  }
+  .planet-stats dd,
+  .planet-history dd {
+    font-size: 0.85em;
+  }
+  .planet-history li {
+    font-size: 0.85em;
+    padding-left: 1.8rem;
+    margin-bottom: 0.6rem;
+  }
+  .planet-history li::before {
+    left: 0.5rem;
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 576px) { /* Small mobile devices */
+  .planet-detail {
+    padding: var(--spacing-unit);
+    border-radius: var(--border-radius-l);
+  }
+  .back-link {
+    font-size: 0.9em;
+    padding: 0.5rem 1rem;
+    margin-bottom: var(--spacing-unit);
+  }
+  .planet-header h1 {
+    font-size: 2.5em;
+    letter-spacing: 1px;
+    margin-bottom: var(--spacing-unit);
+  }
+  .planet-image {
+    width: 220px;
+    height: 220px;
+    border-width: 3px;
+  }
+  .planet-info h2 {
+    font-size: 1.6em;
+    margin-bottom: var(--spacing-unit);
+    padding-bottom: 0.7rem;
+  }
+  .planet-info h2::after {
+    width: 70px;
+    height: 3px;
+  }
+  .description {
+    font-size: 0.9em;
+    text-indent: 1.2rem;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    padding: calc(var(--spacing-unit) * 0.8);
+  }
+  .planet-stats dt,
+  .planet-history dt,
+  .planet-stats dd,
+  .planet-history dd,
+  .planet-history li {
+    font-size: 0.8em;
+  }
+  .planet-history li {
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .planet-history li::before {
+    left: 0.4rem;
+    font-size: 0.9em;
+    top: 0.5rem;
+  }
+  .no-data-message {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8em;
+  }
+}
+
+/* End of the Ultimate Best CSS Ever for PlanetDetail! */

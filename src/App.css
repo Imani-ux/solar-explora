@@ -1,0 +1,136 @@
+/*
+ * App.css: Global Styles for Solar Explora
+ * This stylesheet centralizes global resets, custom properties (CSS variables),
+ * and base body styling to ensure a consistent and immersive "outer space"
+ * experience across the entire application.
+ */
+
+/* 1. Font Imports */
+/* IMPORTANT: For best practice, these links should also be in your public/index.html <head>
+   to ensure fonts load without FOUC (Flash of Unstyled Content). */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&family=Rajdhani:wght@300;400;500;700&display=swap');
+
+/* Optional: Import Font Awesome for icons if you are using it (e.g., npm install @fortawesome/fontawesome-free) */
+/* @import url('@fortawesome/fontawesome-free/css/all.min.css'); */
+
+
+/* 2. Global Resets & Box Sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. Custom Properties (CSS Variables) - Centralized Theming */
+:root {
+  /* -- GLOBAL COLORS -- */
+  --color-void-dark: #02020e; /* Purest, deepest space black */
+  --color-nebula-deep: #0a0a1f; /* Main background for full layout container (body default) */
+  --color-cosmic-panel: #151535; /* For main content areas (e.g., .home, .main-content) */
+  --color-stellar-panel: #202045; /* For interactive/sidebar panels (e.g., .sidebar, planet cards) */
+
+  --color-text-luminous: #e6f0ff;    /* Bright, readable text */
+  --color-text-subtle: #b8c4d8;  /* Muted, secondary text */
+
+  --color-accent-magenta: #9c27b0;  /* Primary vibrant accent (magenta/violet) */
+  --color-accent-cyan: #00bcd4; /* Secondary vibrant accent (cyan/aqua) */
+
+  --color-glow-primary: rgba(156, 39, 176, 0.8); /* Intense magenta/violet glow */
+  --color-glow-secondary: rgba(0, 188, 212, 0.8); /* Intense cyan glow */
+
+  --color-ai-glow-bright-cyan: rgba(100, 255, 255, 0.8); /* Brighter Cyan for AI visuals */
+  --color-ai-glow-bright-magenta: rgba(200, 50, 255, 0.7); /* Brighter Magenta for AI visuals */
+  --color-ai-glow-subtle: rgba(52, 152, 219, 0.2); /* Subtle blue glow for AI visuals */
+
+  --color-active-gold: #ffd700; /* Gold for active/selected items */
+  --color-error-red: #e74c3c; /* Red for error messages */
+
+
+  /* -- FONTS -- */
+  --font-family-primary: 'Orbitron', sans-serif; /* Futuristic headings (Navbar H1, Home H1, PlanetDetail H1/H2) */
+  --font-family-secondary: 'Roboto', sans-serif; /* Readable body text (Home P, PlanetDetail P) */
+  --font-family-tertiary: 'Rajdhani', sans-serif; /* For navigation links (Navbar links, Sidebar links) */
+
+
+  /* -- SPACING -- */
+  --spacing-unit: 1rem; /* 16px base unit */
+
+
+  /* -- BORDERS & RADIUS -- */
+  --border-radius-xl: 30px; /* Largest elements (e.g., .layout-container) */
+  --border-radius-large: 20px; /* Large panels (e.g., sidebar/main-content on tablet) */
+  --border-radius-medium: 18px; /* Cards (e.g., .home .planet-card) */
+  --border-radius-small: 10px; /* Small interactive elements (e.g., sidebar links) */
+  --border-radius-circular: 50%; /* For circular images/buttons */
+
+
+  /* -- TRANSITIONS -- */
+  --transition-speed-slow: 0.8s ease-in-out; /* For major page transitions/backgrounds */
+  --transition-speed-normal: 0.4s ease-in-out; /* For component transitions/major hover effects */
+  --transition-speed-fast: 0.2s ease-out; /* For quick interactive feedback */
+
+
+  /* -- LAYOUT SPECIFIC -- */
+  --header-height: 4.8rem; /* For the top navigation bar */
+  --sidebar-width-desktop: 280px; /* Desktop sidebar width */
+  --sidebar-width-tablet: 200px; /* Tablet sidebar width */
+  --sidebar-height-mobile: 80px; /* Mobile sidebar/top-bar height when collapsed */
+}
+
+
+/* 4. Global Keyframe Animations (moved from individual components where applicable) */
+@keyframes starFlicker {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes nebulaPan { /* For body background */
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes starDrift { /* For body::before starfield */
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+
+/* 5. Base Body Styling - The Ultimate Galactic Canvas */
+body {
+  font-family: var(--font-family-secondary); /* Default body font */
+  background-color: var(--color-void-dark); /* Deepest background color */
+  color: var(--color-text-luminous); /* Default text color */
+  line-height: 1.6;
+  min-height: 100vh;
+  margin: 0; /* Ensures no default body margin */
+  padding: 0; /* Layout container handles app-level padding */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  position: relative; /* For pseudo-elements */
+
+  /* Multiple layers for a richer, dynamic background nebula */
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(44, 62, 80, 0.25) 0%, transparent 40%), /* Top-left dark nebula */
+    radial-gradient(circle at 90% 80%, rgba(52, 73, 94, 0.2) 0%, transparent 50%), /* Bottom-right slightly lighter nebula */
+    linear-gradient(135deg, var(--color-void-dark) 0%, var(--color-nebula-deep) 100%); /* Base cosmic gradient */
+  background-attachment: fixed; /* Ensures background stays fixed during scroll */
+  background-size: cover, cover, cover;
+  animation: nebulaPan 70s linear infinite alternate; /* Slow, continuous pan for deep space effect */
+}
+
+/* Global Starfield Overlay (animated) - for the entire app */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px) repeat; /* Slightly brighter, denser stars */
+  background-size: 70px 70px; /* Star pattern density */
+  opacity: 0.8; /* More visible starfield */
+  pointer-events: none; /* Allows clicks/interactions through it */
+  z-index: -2; /* Ensure it's behind all app content */
+  animation: starFlicker 25s infinite alternate, starDrift 150s linear infinite; /* Slower, more subtle flicker and drift */
+}
